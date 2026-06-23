@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurso Habitanto 2026 — Ranking Mayo vs Junio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #080F1E;
+  --navy2:  #0D1829;
+  --navy3:  #111E35;
+  --gold:   #F5C842;
+  --gold2:  #E8A800;
+  --silver: #BFC8DA;
+  --bronze: #CD7C3A;
+  --teal:   #3BDFB0;
+  --text:   #E8EDF5;
+  --muted:  #6B7C96;
+  --border: rgba(255,255,255,0.07);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  background: rgba(8,15,30,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 1px;
+}
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-pill {
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 100px 24px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245,200,66,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(59,223,176,0.05) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
+  background-image: linear-gradient(var(--text) 1px, transparent 1px),
+    linear-gradient(90deg, var(--text) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 20px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero h1 {
+  font-size: clamp(38px, 7vw, 80px);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero-sub {
+  font-size: clamp(15px, 2vw, 19px);
+  color: var(--muted); line-height: 1.7;
+  max-width: 540px; margin: 0 auto 36px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-prizes {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 36px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.prize-badge {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px; font-weight: 600;
+}
+.prize-badge .rank-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--muted); font-weight: 400;
+  display: block; margin-bottom: 1px;
+}
+.prize-badge.gold { border-color: rgba(245,200,66,0.3); background: rgba(245,200,66,0.07); }
+.prize-badge.gold .rank-label { color: var(--gold); }
+.prize-badge.silver { border-color: rgba(191,200,218,0.25); }
+.hero-deadline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,200,66,0.1);
+  border: 1px solid rgba(245,200,66,0.25);
+  border-radius: 100px; padding: 9px 22px;
+  font-size: 13px; font-weight: 600; color: var(--gold);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: blink 1.4s ease-in-out infinite; }
+.hero-scroll {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'Space Mono', monospace;
+  animation: fadeUp 0.6s 0.8s ease both;
+}
+.scroll-arrow { animation: bounce 1.6s ease-in-out infinite; font-size: 16px; }
+
+/* ── SECTION WRAPPER ── */
+.section {
+  max-width: 1040px; margin: 0 auto; padding: 80px 24px;
+}
+.section-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 12px; text-align: center;
+}
+.section-title {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800; text-align: center;
+  line-height: 1.15; margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.section-title em { font-style: normal; color: var(--gold); }
+.section-desc {
+  font-size: 15px; color: var(--muted);
+  text-align: center; max-width: 500px;
+  margin: 0 auto 48px; line-height: 1.7;
+}
+
+/* ── PODIUM ── */
+.podium-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 14px; align-items: end;
+}
+.podium-card {
+  border-radius: 20px; padding: 32px 24px 26px;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s;
+}
+.podium-card:hover { transform: translateY(-5px); }
+.rank-1 { background: linear-gradient(160deg,#182B16,#0C1A0D); border: 1px solid rgba(245,200,66,0.4); box-shadow: 0 0 60px rgba(245,200,66,0.07), inset 0 1px 0 rgba(245,200,66,0.12); }
+.rank-2 { background: linear-gradient(160deg,#17202F,#0F1623); border: 1px solid rgba(191,200,218,0.2); }
+.rank-3 { background: linear-gradient(160deg,#1D1812,#12100C); border: 1px solid rgba(205,124,58,0.22); }
+.medal {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; margin-bottom: 20px;
+}
+.rank-1 .medal { background: linear-gradient(135deg,#F5C842,#C8960A); color: #080F1E; }
+.rank-2 .medal { background: linear-gradient(135deg,#C0C8D8,#8A96AA); color: #080F1E; }
+.rank-3 .medal { background: linear-gradient(135deg,#CD7C3A,#8A4E1E); color: #fff; }
+.podium-pct {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700; line-height: 1; margin-bottom: 4px;
+}
+.rank-1 .podium-pct { color: var(--gold); }
+.rank-2 .podium-pct { color: var(--silver); }
+.rank-3 .podium-pct { color: var(--bronze); }
+.podium-pct-label { font-size: 11px; color: var(--muted); margin-bottom: 18px; letter-spacing: 0.3px; }
+.podium-condo { font-size: 14px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+.podium-admin { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.podium-city {
+  display: inline-block;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px; padding: 3px 10px;
+  font-size: 11px; color: var(--muted);
+}
+
+/* ── DIVIDER LINE ── */
+.sep {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+  margin: 0;
+}
+
+/* ── METHODOLOGY BANNER ── */
+.method-banner {
+  background: rgba(59,223,176,0.04);
+  border-top: 1px solid rgba(59,223,176,0.1);
+  border-bottom: 1px solid rgba(59,223,176,0.1);
+  padding: 20px 24px;
+}
+.method-inner {
+  max-width: 1040px; margin: 0 auto;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.method-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.method-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.method-text strong { color: var(--text); }
+
+/* ── TABLE ── */
+.table-wrap {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); padding: 14px 20px; text-align: left;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border);
+}
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,0.025); }
+tbody td { padding: 16px 20px; font-size: 13px; vertical-align: middle; }
+.rank-num {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700; color: var(--muted); width: 40px;
+  font-size: 13px;
+}
+.rank-num.gold { color: var(--gold); }
+.condo-name { font-weight: 600; font-size: 14px; }
+.condo-admin { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.condo-city-tag {
+  font-size: 11px; color: var(--muted);
+  background: rgba(255,255,255,0.05);
+  padding: 3px 8px; border-radius: 5px; display: inline-block;
+}
+.growth-num {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700; font-size: 15px; color: var(--teal);
+}
+
+/* ── HOW TO SECTION ── */
+.howto-bg {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy3) 50%, var(--navy) 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Steps bar */
+.steps-bar {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; margin-bottom: 64px; flex-wrap: wrap;
+}
+.step-item {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 22px;
+  font-size: 14px; font-weight: 500;
+}
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--teal); color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+  flex-shrink: 0;
+}
+.step-arrow { color: var(--muted); font-size: 18px; padding: 0 8px; }
+
+/* Perks two-col */
+.perks-two {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+@media (max-width: 680px) { .perks-two { grid-template-columns: 1fr; } }
+.perks-col-box {
+  border-radius: 18px; padding: 28px 24px; border: 1px solid var(--border);
+}
+.perks-col-box.sorteo { background: linear-gradient(145deg, rgba(245,200,66,0.06), rgba(245,200,66,0.02)); border-color: rgba(245,200,66,0.2); }
+.perks-col-box.directo { background: linear-gradient(145deg, rgba(59,223,176,0.05), rgba(59,223,176,0.01)); border-color: rgba(59,223,176,0.15); }
+.col-box-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 22px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.col-box-icon { font-size: 26px; }
+.col-box-title { font-size: 17px; font-weight: 800; }
+.col-box-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.perk-row {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.perk-row:last-child { border-bottom: none; padding-bottom: 0; }
+.perk-emoji { font-size: 26px; flex-shrink: 0; }
+.perk-info {}
+.perk-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.perk-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.perk-tag {
+  display: inline-block; margin-top: 7px;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: 6px;
+}
+.tag-teal { background: rgba(59,223,176,0.1); color: var(--teal); border: 1px solid rgba(59,223,176,0.2); }
+.tag-gold { background: rgba(245,200,66,0.1); color: var(--gold); border: 1px solid rgba(245,200,66,0.2); }
+.code-chip {
+  font-family: 'Space Mono', monospace;
+  background: rgba(245,200,66,0.15); border: 1px solid rgba(245,200,66,0.3);
+  color: var(--gold); font-size: 11px; padding: 2px 7px; border-radius: 5px; letter-spacing: 1px;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 36px 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; line-height: 1.9;
+}
+footer strong { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: none; } }
+@keyframes blink { 0%,100% { opacity:1 } 50% { opacity:0.2 } }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .podium-wrap { grid-template-columns: 1fr; }
+  .rank-1 { order: -1; }
+  .nav-links { display: none; }
+  .steps-bar { flex-direction: column; align-items: stretch; }
+  .step-arrow { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HABITANTO</div>
+  <div class="nav-links">
+    <a href="#ranking">Ranking</a>
+    <a href="#top10">Top 10</a>
+    <a href="#participar">Cómo participar</a>
+  </div>
+  <div class="nav-pill">⏳ Cierra 15 jul</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Habitanto · Concurso de Crecimiento 2026</div>
+  <h1>Ranking<br><em>Mayo → Junio</em></h1>
+  <p class="hero-sub">Los administradores que más crecieron en residentes pagando con tarjeta. Los resultados son parciales — <strong style="color:var(--text)">aún puedes subir al podio.</strong></p>
+  <div class="hero-prizes">
+    <div class="prize-badge gold">
+      <span style="font-size:24px">📺</span>
+      <div>
+        <span class="rank-label">🥇 1er lugar</span>
+        TV 55 pulgadas
+      </div>
+    </div>
+    <div class="prize-badge silver">
+      <span style="font-size:24px">💻</span>
+      <div>
+        <span class="rank-label">🥈 2do lugar</span>
+        Laptop
+      </div>
+    </div>
+  </div>
+  <div class="hero-deadline">
+    <span class="dot"></span>
+    Resultados finales: 15 de julio de 2026
+  </div>
+  <div class="hero-scroll">
+    <span>Ver ranking</span>
+    <span class="scroll-arrow">↓</span>
+  </div>
+</section>
+
+<!-- PODIUM -->
+<div class="sep"></div>
+<section class="section" id="ranking">
+  <div class="section-eyebrow">🏆 Líderes actuales</div>
+  <h2 class="section-title">Top 3 — <em>Resultados parciales</em></h2>
+  <p class="section-desc">Ranking al cierre de junio. El podio final se define el 15 de julio.</p>
+  <div class="podium-wrap">
+
+    <!-- #2 -->
+    <div class="podium-card rank-2">
+      <div class="medal">2</div>
+      <div class="podium-pct">+183%</div>
+      <div class="podium-pct-label">crecimiento Mayo → Junio</div>
+      <div class="podium-condo">Conjunto Diamond Beach</div>
+      <div class="podium-admin">Ing. María Patricia Aveiga Zambrano</div>
+      <span class="podium-city">Atacames</span>
+    </div>
+
+    <!-- #1 -->
+    <div class="podium-card rank-1">
+      <div class="medal">1</div>
+      <div class="podium-pct">+252%</div>
+      <div class="podium-pct-label">crecimiento Mayo → Junio</div>
+      <div class="podium-condo">Conj. Habitacional Alcázar de Granada</div>
+      <div class="podium-admin">Robinson Guerrero Freire</div>
+      <span class="podium-city">Quito</span>
+    </div>
+
+    <!-- #3 -->
+    <div class="podium-card rank-3">
+      <div class="medal">3</div>
+      <div class="podium-pct">+114%</div>
+      <div class="podium-pct-label">crecimiento Mayo → Junio</div>
+      <div class="podium-condo">Conjunto Residencial Entrepinos</div>
+      <div class="podium-admin">Ing. Manuel Alejandro Gallegos Mora</div>
+      <span class="podium-city">Quito</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- METHODOLOGY BANNER -->
+<div class="sep"></div>
+<div class="method-banner">
+  <div class="method-inner">
+    <div class="method-icon">📐</div>
+    <div class="method-text">
+      <strong>¿Cómo se calcula el % de crecimiento?</strong> Se compara el número de unidades habitacionales (UHs) que pagaron con tarjeta en <strong>Mayo</strong> contra las que pagaron en <strong>Junio</strong>. Pasar de 2 UHs a 7 UHs equivale a un crecimiento del <strong>+250%</strong>.
+    </div>
+  </div>
+</div>
+<div class="sep"></div>
+
+<!-- TOP 10 TABLE -->
+<section class="section" id="top10">
+  <div class="section-eyebrow">Tabla completa</div>
+  <h2 class="section-title">Top <em>10</em></h2>
+  <p class="section-desc">Ordenado por % de crecimiento en UHs con pago activo con tarjeta de crédito.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Administrador / Condominio</th>
+          <th>Ciudad</th>
+          <th>Crecimiento</th>
+        </tr>
+      </thead>
+      <tbody id="rankingTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HOW TO PARTICIPATE -->
+<div class="howto-bg">
+  <section class="section" id="participar">
+    <div class="section-eyebrow">¿Cómo participar?</div>
+    <h2 class="section-title">Haz que tus residentes paguen<br><em>y todos ganan</em></h2>
+    <p class="section-desc">Invita a tus residentes a pagar su alícuota en la <strong style="color:var(--text)">app de Habitanto</strong> con tarjeta de crédito.</p>
+
+    <div class="steps-bar">
+      <div class="step-item"><span class="step-num">1</span> Comparte la app con tus residentes</div>
+      <div class="step-arrow">→</div>
+      <div class="step-item"><span class="step-num">2</span> Ellos pagan con tarjeta de crédito</div>
+      <div class="step-arrow">→</div>
+      <div class="step-item"><span class="step-num">3</span> Se suscriben al débito automático</div>
+      <div class="step-arrow">→</div>
+      <div class="step-item"><span class="step-num">4</span> Entran al sorteo y obtienen beneficios</div>
+    </div>
+
+    <div class="perks-two">
+
+      <!-- SORTEO -->
+      <div class="perks-col-box sorteo">
+        <div class="col-box-header">
+          <div class="col-box-icon">🎰</div>
+          <div>
+            <div class="col-box-title">Sorteo</div>
+            <div class="col-box-sub">Al suscribirse al débito automático</div>
+          </div>
+        </div>
+        <div class="perk-row">
+          <div class="perk-emoji">📺</div>
+          <div class="perk-info">
+            <div class="perk-title">TV 55"</div>
+            <div class="perk-desc">Premio mayor del sorteo entre todos los residentes suscritos</div>
+          </div>
+        </div>
+        <div class="perk-row">
+          <div class="perk-emoji">🏠</div>
+          <div class="perk-info">
+            <div class="perk-title">Alícuotas gratis</div>
+            <div class="perk-desc">Meses de alícuota sin costo para los ganadores del sorteo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BENEFICIOS DIRECTOS -->
+      <div class="perks-col-box directo">
+        <div class="col-box-header">
+          <div class="col-box-icon">🎁</div>
+          <div>
+            <div class="col-box-title">Beneficios directos</div>
+            <div class="col-box-sub">Sin sorteo — al cumplir la condición</div>
+          </div>
+        </div>
+        <div class="perk-row">
+          <div class="perk-emoji">✈️</div>
+          <div class="perk-info">
+            <div class="perk-title">5,000 millas Diners</div>
+            <div class="perk-desc">Cada mes que mantengan la suscripción activa</div>
+            <div class="perk-tag tag-teal">↻ Recurrente con suscripción</div>
+          </div>
+        </div>
+        <div class="perk-row">
+          <div class="perk-emoji">🛵</div>
+          <div class="perk-info">
+            <div class="perk-title">$5 en PedidosYa</div>
+            <div class="perk-desc">Descuento en su primer pedido con el código <span class="code-chip">HABITANTO</span></div>
+            <div class="perk-tag tag-gold">⏳ Válido hasta el 30 de julio</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Datos al cierre de <strong>Junio 2026</strong>. Los resultados pueden cambiar hasta el <strong>15 de julio de 2026</strong>.<br>
+  El ranking final se calculará con los mismos criterios: % de crecimiento en UHs con pago activo respecto a Mayo.</p>
+</footer>
+
+<script>
+const data = [
+  { rank:1, condo:"Conj. Habitacional Alcázar de Granada", admin:"Robinson Guerrero Freire", ciudad:"Quito", crec:3.52 },
+  { rank:2, condo:"Conjunto Diamond Beach", admin:"Ing. María Patricia Aveiga Zambrano", ciudad:"Atacames", crec:2.83 },
+  { rank:3, condo:"Conjunto Residencial Entrepinos", admin:"Ing. Manuel Alejandro Gallegos Mora", ciudad:"Quito", crec:2.14 },
+  { rank:4, condo:"Edificio Marie Soleil", admin:"César Núñez Coronel", ciudad:"Quito", crec:2.03 },
+  { rank:5, condo:"Edificio Avant Plaza", admin:"Mayra Lara", ciudad:"Quito", crec:2.03 },
+  { rank:6, condo:"Conjunto Residencial Country Plaza", admin:"MFQ Condominios SAS", ciudad:"Quito", crec:2.02 },
+  { rank:7, condo:"Edificio Mumbai", admin:"Valeria Velasco", ciudad:"Quito", crec:2.0 },
+  { rank:8, condo:"Edificio El Pedregal", admin:"Mercedes Mora", ciudad:"Quito", crec:2.0 },
+  { rank:9, condo:"Conjunto Habitacional Jade", admin:"Victoria Mejía", ciudad:"Quito", crec:2.0 },
+  { rank:10, condo:"Conj. Habitacional El Troje Lote 2", admin:"Raphael Eduardo Estevanott Valero", ciudad:"Quito", crec:2.0 }
+];
+
+const tbody = document.getElementById('rankingTable');
+data.forEach(d => {
+  const pct = Math.round((d.crec - 1) * 100);
+  const isTop3 = d.rank <= 3;
+  tbody.innerHTML += `
+    <tr>
+      <td><span class="rank-num ${isTop3?'gold':''}">${d.rank}</span></td>
+      <td>
+        <div class="condo-name">${d.condo}</div>
+        <div class="condo-admin">${d.admin}</div>
+      </td>
+      <td><span class="condo-city-tag">${d.ciudad}</span></td>
+      <td><span class="growth-num">+${pct}%</span></td>
+    </tr>`;
+});
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity=1; e.target.style.transform='none'; } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.podium-card, .table-wrap, .perks-col-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
